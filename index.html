@@ -1,0 +1,701 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ZUCRO EXPERTS</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: "Inter", sans-serif;
+        background: #fff;
+        color: #111827;
+        overflow-x: hidden;
+      }
+
+      :root {
+        --primary: #081225;
+        --secondary: #ff7a00;
+        --white: #fff;
+        --light: #f3f4f6;
+      }
+
+      .container {
+        width: 90%;
+        max-width: 1300px;
+        margin: auto;
+      }
+
+      section {
+        padding: 100px 0;
+      }
+
+      h1,
+      h2,
+      h3 {
+        font-weight: 800;
+      }
+
+      p {
+        line-height: 1.7;
+      }
+
+      .btn {
+        display: inline-block;
+        padding: 16px 32px;
+        border-radius: 16px;
+        text-decoration: none;
+        font-weight: 700;
+        transition: 0.4s ease;
+        cursor: pointer;
+      }
+
+      .btn-primary {
+        background: linear-gradient(135deg, #ff7a00, #ff9d42);
+        color: white;
+        box-shadow: 0 10px 30px rgba(255, 122, 0, 0.4);
+      }
+
+      .btn-primary:hover {
+        transform: scale(1.05);
+        box-shadow: 0 15px 40px rgba(255, 122, 0, 0.6);
+      }
+
+      .btn-secondary {
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        color: white;
+        background: rgba(255, 255, 255, 0.08);
+        backdrop-filter: blur(10px);
+      }
+
+      .btn-secondary:hover {
+        transform: scale(1.05);
+        background: rgba(255, 255, 255, 0.15);
+      }
+
+      .topbar {
+        position: fixed;
+        top: 0;
+        width: 100%;
+        z-index: 999;
+        background: rgba(8, 18, 37, 0.95);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .topbar-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 16px 0;
+        color: white;
+      }
+
+      .hero {
+        min-height: 100vh;
+        background: var(--primary);
+        display: flex;
+        align-items: center;
+        color: white;
+        position: relative;
+        overflow: hidden;
+        padding-top: 100px;
+      }
+
+      .hero::before {
+        content: "";
+        position: absolute;
+        width: 500px;
+        height: 500px;
+        background: rgba(255, 122, 0, 0.2);
+        border-radius: 50%;
+        filter: blur(100px);
+        top: -100px;
+        left: -100px;
+        animation: float 6s infinite ease-in-out;
+      }
+
+      .hero::after {
+        content: "";
+        position: absolute;
+        width: 500px;
+        height: 500px;
+        background: rgba(59, 130, 246, 0.2);
+        border-radius: 50%;
+        filter: blur(100px);
+        bottom: -100px;
+        right: -100px;
+        animation: float 8s infinite ease-in-out;
+      }
+
+      @keyframes float {
+        0% {
+          transform: translateY(0px);
+        }
+        50% {
+          transform: translateY(30px);
+        }
+        100% {
+          transform: translateY(0px);
+        }
+      }
+
+      .hero-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        gap: 60px;
+        align-items: center;
+        position: relative;
+        z-index: 2;
+      }
+
+      .hero h1 {
+        font-size: 70px;
+        line-height: 1.1;
+        margin-bottom: 25px;
+      }
+
+      .hero-subtitle {
+        color: #d1d5db;
+        font-size: 22px;
+        margin-bottom: 20px;
+      }
+
+      .hero-description {
+        color: #9ca3af;
+        margin-bottom: 40px;
+        font-size: 18px;
+      }
+
+      .hero-buttons {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 15px;
+      }
+
+      .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+      }
+
+      .glass-card {
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(15px);
+        border-radius: 30px;
+        padding: 40px;
+        transition: 0.4s ease;
+      }
+
+      .glass-card:hover {
+        transform: translateY(-10px);
+      }
+
+      .glass-card h3 {
+        color: var(--secondary);
+        font-size: 40px;
+        margin-bottom: 10px;
+      }
+
+      .section-title {
+        text-align: center;
+        margin-bottom: 60px;
+      }
+
+      .section-title h2 {
+        font-size: 55px;
+        margin-bottom: 15px;
+      }
+
+      .section-title p {
+        color: #6b7280;
+        max-width: 700px;
+        margin: auto;
+      }
+
+      .grid {
+        display: grid;
+        gap: 25px;
+      }
+
+      .grid-4 {
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      }
+
+      .grid-3 {
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      }
+
+      .card {
+        background: white;
+        border-radius: 30px;
+        padding: 35px;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+        transition: 0.4s ease;
+      }
+
+      .card:hover {
+        transform: translateY(-10px);
+        background: var(--primary);
+        color: white;
+      }
+
+      .card h3 {
+        margin-bottom: 15px;
+        font-size: 30px;
+      }
+
+      .card ul {
+        margin-top: 20px;
+        padding-left: 20px;
+      }
+
+      .card ul li {
+        margin-bottom: 10px;
+      }
+
+      .dark-section {
+        background: var(--primary);
+        color: white;
+      }
+
+      .dark-section p {
+        color: #cbd5e1;
+      }
+
+      .industry-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 15px;
+        justify-content: center;
+      }
+
+      .tag {
+        background: white;
+        padding: 16px 25px;
+        border-radius: 16px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        transition: 0.4s ease;
+      }
+
+      .tag:hover {
+        background: var(--primary);
+        color: white;
+        transform: scale(1.05);
+      }
+
+      .pricing-card {
+        text-align: center;
+      }
+
+      .pricing-card h3 {
+        font-size: 30px;
+      }
+
+      .price {
+        font-size: 60px;
+        color: var(--secondary);
+        margin: 20px 0;
+        font-weight: 900;
+      }
+
+      .contact-wrapper {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        gap: 50px;
+        align-items: center;
+      }
+
+      form {
+        background: #f9fafb;
+        padding: 40px;
+        border-radius: 30px;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+      }
+
+      form input,
+      form textarea {
+        width: 100%;
+        padding: 18px;
+        border-radius: 16px;
+        border: 1px solid #d1d5db;
+        margin-bottom: 20px;
+        font-family: inherit;
+        outline: none;
+      }
+
+      footer {
+        background: #050d1b;
+        color: white;
+        text-align: center;
+        padding: 50px 20px;
+      }
+
+      .whatsapp {
+        position: fixed;
+        bottom: 25px;
+        right: 25px;
+        background: #25d366;
+        color: white;
+        padding: 18px 25px;
+        border-radius: 50px;
+        text-decoration: none;
+        font-weight: 700;
+        z-index: 999;
+        animation: pulse 2s infinite;
+        box-shadow: 0 10px 30px rgba(37, 211, 102, 0.5);
+      }
+
+      @keyframes pulse {
+        0% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.08);
+        }
+        100% {
+          transform: scale(1);
+        }
+      }
+
+      .fade-up {
+        opacity: 0;
+        transform: translateY(40px);
+        transition: all 1s ease;
+      }
+
+      .fade-up.active {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      @media (max-width: 768px) {
+        .hero h1 {
+          font-size: 42px;
+        }
+
+        .section-title h2 {
+          font-size: 38px;
+        }
+
+        .topbar-content {
+          flex-direction: column;
+          gap: 15px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="topbar">
+      <div class="container topbar-content">
+        <p>Free Consultation Available</p>
+
+        <div style="display: flex; gap: 10px; flex-wrap: wrap">
+          <a
+            class="btn btn-primary"
+            href="https://wa.me/996997477765?text=Hi%20Zucro%20Experts,%20I%20want%20to%20grow%20my%20business.%20Please%20guide%20me."
+            target="_blank"
+            >WhatsApp</a
+          >
+          <a class="btn btn-secondary" href="#contact">Book Call</a>
+        </div>
+      </div>
+    </div>
+
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <h1>
+            We Build Revenue Systems That Generate Sales, Leads & Real Business
+            Growth
+          </h1>
+
+          <p class="hero-subtitle">
+            Meta Ads | Google Ads | TikTok Ads | Shopify Stores | Amazon
+            Services | Website Development
+          </p>
+
+          <p class="hero-description">
+            Zucro Experts is a performance-driven digital marketing agency that
+            builds complete business growth systems.
+          </p>
+
+          <div class="hero-buttons">
+            <a href="#contact" class="btn btn-primary"
+              >Book Free Strategy Call</a
+            >
+            <a href="#services" class="btn btn-secondary"
+              >Fix My Business Growth</a
+            >
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="glass-card">
+            <h3 class="counter" data-target="500">0</h3>
+            <p>Campaigns Managed</p>
+          </div>
+
+          <div class="glass-card">
+            <h3>10X</h3>
+            <p>Average ROAS</p>
+          </div>
+
+          <div class="glass-card">
+            <h3 class="counter" data-target="50000">0</h3>
+            <p>Leads Generated</p>
+          </div>
+
+          <div class="glass-card">
+            <h3 class="counter" data-target="100">0</h3>
+            <p>Global Clients</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="fade-up">
+      <div class="container">
+        <div class="section-title">
+          <h2>Why Businesses Fail Online</h2>
+          <p>
+            Most businesses waste money on ads because their system is
+            incomplete.
+          </p>
+        </div>
+
+        <div class="grid grid-4">
+          <div class="card">Running ads but no sales</div>
+          <div class="card">Traffic but no conversions</div>
+          <div class="card">High ad cost, low ROI</div>
+          <div class="card">No consistent customers</div>
+          <div class="card">Poor tracking system</div>
+          <div class="card">Weak websites & branding</div>
+          <div class="card">Shopify stores not converting</div>
+          <div class="card">No scaling system</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="dark-section fade-up">
+      <div class="container">
+        <div class="section-title">
+          <h2>We Fix Your Entire Business Growth System</h2>
+          <p>
+            We build complete revenue systems that connect ads, websites,
+            funnels, and automation.
+          </p>
+        </div>
+
+        <div class="grid grid-3">
+          <div class="glass-card">Ads that bring buyers</div>
+          <div class="glass-card">Websites that convert visitors</div>
+          <div class="glass-card">Funnels that close sales</div>
+          <div class="glass-card">Stores that generate revenue</div>
+          <div class="glass-card">Tracking systems for clarity</div>
+          <div class="glass-card">Scaling systems for growth</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="services" class="fade-up">
+      <div class="container">
+        <div class="section-title">
+          <h2>Our Premium Services</h2>
+          <p>Complete business growth systems designed for serious scaling.</p>
+        </div>
+
+        <div class="grid grid-3">
+          <div class="card">
+            <h3>Meta Ads</h3>
+            <p>High-converting Facebook & Instagram ads systems.</p>
+            <ul>
+              <li>Lead Generation Ads</li>
+              <li>Retargeting Campaigns</li>
+              <li>Pixel Tracking</li>
+              <li>A/B Testing</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3>Google Ads</h3>
+            <p>Capture high intent customers searching for your services.</p>
+            <ul>
+              <li>Search Ads</li>
+              <li>YouTube Ads</li>
+              <li>Shopping Ads</li>
+              <li>Conversion Tracking</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3>Website Development</h3>
+            <p>Modern conversion-focused business websites.</p>
+            <ul>
+              <li>Business Websites</li>
+              <li>Landing Pages</li>
+              <li>SEO Optimization</li>
+              <li>WhatsApp Integration</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="fade-up" style="background: #f9fafb">
+      <div class="container">
+        <div class="section-title">
+          <h2>Industries We Serve</h2>
+        </div>
+
+        <div class="industry-tags">
+          <div class="tag">Healthcare & Clinics</div>
+          <div class="tag">Real Estate</div>
+          <div class="tag">Fashion & Apparel</div>
+          <div class="tag">E-commerce Stores</div>
+          <div class="tag">Restaurants</div>
+          <div class="tag">Fitness Businesses</div>
+          <div class="tag">Corporate & B2B</div>
+          <div class="tag">Tech & SaaS Companies</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="dark-section fade-up">
+      <div class="container">
+        <div class="section-title">
+          <h2>Pricing Plans</h2>
+        </div>
+
+        <div class="grid grid-3">
+          <div class="card pricing-card">
+            <h3>BASIC</h3>
+            <div class="price">$200</div>
+            <p>Single platform ads, basic setup, reporting</p>
+            <br />
+            <a href="#contact" class="btn btn-primary">Get Started</a>
+          </div>
+
+          <div class="card pricing-card">
+            <h3>STANDARD</h3>
+            <div class="price">$350</div>
+            <p>Multi platform ads, retargeting, optimization</p>
+            <br />
+            <a href="#contact" class="btn btn-primary">Get Started</a>
+          </div>
+
+          <div class="card pricing-card">
+            <h3>PREMIUM</h3>
+            <div class="price">$500</div>
+            <p>Full funnel system, scaling, priority support</p>
+            <br />
+            <a href="#contact" class="btn btn-primary">Get Started</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="fade-up">
+      <div class="container contact-wrapper">
+        <div>
+          <h2 style="font-size: 55px; margin-bottom: 20px">Contact Us</h2>
+
+          <p style="margin-bottom: 30px; color: #6b7280">
+            Ready to scale your business? Let’s build your growth system.
+          </p>
+
+          <p><strong>WhatsApp:</strong> +996997477765</p>
+          <br />
+          <p><strong>Email:</strong> zucroexperts@gmail.com</p>
+        </div>
+
+        <form action="contact.php" method="POST">
+          <input type="text" name="name" placeholder="Your Name" required />
+          <input type="email" name="email" placeholder="Your Email" required />
+          <textarea
+            name="message"
+            rows="5"
+            placeholder="Tell us about your business"
+          ></textarea>
+
+          <button class="btn btn-primary" type="submit">
+            Fix My Business Growth
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <footer>
+      <h2 style="font-size: 40px; color: #ff7a00; margin-bottom: 10px">
+        ZUCRO EXPERTS
+      </h2>
+      <p>Premium Growth Systems & Digital Marketing Agency</p>
+    </footer>
+
+    <a
+      class="whatsapp"
+      href="https://wa.me/996997477765?text=Hi%20Zucro%20Experts,%20I%20want%20to%20grow%20my%20business.%20Please%20guide%20me."
+      target="_blank"
+    >
+      WhatsApp
+    </a>
+
+    <script>
+      const counters = document.querySelectorAll(".counter");
+
+      counters.forEach((counter) => {
+        const updateCounter = () => {
+          const target = +counter.getAttribute("data-target");
+          const count = +counter.innerText;
+
+          const increment = target / 100;
+
+          if (count < target) {
+            counter.innerText = Math.ceil(count + increment);
+            setTimeout(updateCounter, 20);
+          } else {
+            counter.innerText = target.toLocaleString() + "+";
+          }
+        };
+
+        updateCounter();
+      });
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("active");
+          }
+        });
+      });
+
+      document.querySelectorAll(".fade-up").forEach((el) => {
+        observer.observe(el);
+      });
+    </script>
+  </body>
+</html>
+
+<!-- contact.php -->
+
+<?php if ($_SERVER['REQUEST_METHOD'] == 'POST') { $name = $_POST['name']; $email
+= $_POST['email']; $message = $_POST['message']; $to = 'zucroexperts@gmail.com';
+$subject = 'New Website Inquiry'; $body = "Name: $name\n"; $body .= "Email:
+$email\n\n"; $body .= "Message:\n$message"; $headers = "From: $email";
+if(mail($to, $subject, $body, $headers)) { echo 'Message Sent Successfully'; }
+else { echo 'Failed To Send Message'; } } ?>
